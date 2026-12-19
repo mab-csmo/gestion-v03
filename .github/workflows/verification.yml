@@ -1,0 +1,27 @@
+# Vérification automatique : lancée à chaque demande de fusion et à chaque
+# envoi sur main. Si une règle d'affaires est brisée, la vérification passe au
+# rouge et on le voit directement dans la demande de fusion sur GitHub.
+name: Vérification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verifier:
+    name: Types, style et tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Vérifier les types
+        run: npm run typecheck
+      - name: Vérifier le style du code
+        run: npm run lint
+      - name: Tests des règles d'affaires
+        run: npm test
