@@ -41,7 +41,7 @@ Autres commandes : `npm run typecheck` (vérifie les types), `npm run lint` (vé
 
 1. Dans [Supabase](https://supabase.com/dashboard), ouvre le projet du prototype (région Canada Central).
 2. Menu de gauche : **SQL Editor**, puis **New query**.
-3. Copie tout le contenu de `supabase/migrations/20261219000000_schema_initial.sql`, colle-le et clique sur **Run**. Le message attendu est « Success. No rows returned ».
+3. Ouvre `supabase/migrations/20261219000000_schema_initial.sql` sur GitHub, clique sur l'icône **Copy raw file** (en haut à droite du code), colle le texte copié dans l'éditeur et clique sur **Run**. C'est le contenu du fichier qu'il faut coller, pas son nom. Le message attendu est « Success. No rows returned ».
 4. Menu de gauche : **Table Editor**. Les dix tables y sont, vides.
 5. Pour les remplir de données fictives, refais les étapes 2 et 3 avec `supabase/seed/donnees_fictives.sql` : deux ententes inventées (« Démo Soudage » et « Démo Maintenance ») avec leurs postes, entreprises, participants, registres, factures et dépenses.
 
