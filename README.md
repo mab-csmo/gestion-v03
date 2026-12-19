@@ -14,6 +14,7 @@ Le document de conception du système Airtable fait foi pour les règles d'affai
 | `src/lib/regles.test.ts` | Les tests de ces règles, avec des exemples chiffrés |
 | `src/lib/argent.ts` | Les montants en cents et leur affichage à la québécoise |
 | `supabase/migrations/` | Les scripts SQL qui créent les tables, dans l'ordre de leur date |
+| `supabase/seed/donnees_fictives.sql` | Deux ententes fictives pour essayer l'application |
 | `supabase/tests/contraintes.sql` | Les tests qui vérifient que la base refuse les incohérences |
 | `src/app/` | Les écrans de l'application (Next.js) |
 | `.github/workflows/verification.yml` | La vérification automatique lancée sur GitHub |
@@ -42,6 +43,7 @@ Autres commandes : `npm run typecheck` (vérifie les types), `npm run lint` (vé
 2. Menu de gauche : **SQL Editor**, puis **New query**.
 3. Copie tout le contenu de `supabase/migrations/20261219000000_schema_initial.sql`, colle-le et clique sur **Run**. Le message attendu est « Success. No rows returned ».
 4. Menu de gauche : **Table Editor**. Les dix tables y sont, vides.
+5. Pour les remplir de données fictives, refais les étapes 2 et 3 avec `supabase/seed/donnees_fictives.sql` : deux ententes inventées (« Démo Soudage » et « Démo Maintenance ») avec leurs postes, entreprises, participants, registres, factures et dépenses.
 
 Un script de migration ne s'exécute qu'une seule fois. Les changements futurs viendront dans de nouveaux fichiers, datés, à exécuter dans l'ordre.
 
