@@ -16,6 +16,9 @@ Le document de conception du système Airtable fait foi pour les règles d'affai
 | `supabase/migrations/` | Les scripts SQL qui créent les tables, dans l'ordre de leur date |
 | `supabase/seed/donnees_fictives.sql` | Deux ententes fictives pour essayer l'application |
 | `supabase/tests/contraintes.sql` | Les tests qui vérifient que la base refuse les incohérences |
+| `src/lib/tableau-de-bord.ts` | Le calcul du tableau de bord d'une entente, à partir des règles |
+| `src/lib/donnees.ts` et `src/lib/db.ts` | La lecture de la base |
+| `src/proxy.ts` | La protection par mot de passe |
 | `src/app/` | Les écrans de l'application (Next.js) |
 | `.github/workflows/verification.yml` | La vérification automatique lancée sur GitHub |
 
@@ -48,6 +51,24 @@ Autres commandes : `npm run typecheck` (vérifie les types), `npm run lint` (vé
 Un script de migration ne s'exécute qu'une seule fois. Les changements futurs viendront dans de nouveaux fichiers, datés, à exécuter dans l'ordre.
 
 Les tests de contraintes (`supabase/tests/contraintes.sql`) sont lancés automatiquement sur GitHub dans une base vide ; ne les exécute pas dans la base Supabase du prototype.
+
+## Mettre l'application en ligne sur Vercel
+
+L'application lit la base avec deux réglages, appelés variables d'environnement. Ils contiennent des mots de passe : ils ne vont jamais dans le dépôt ni dans un message.
+
+| Variable | Contenu |
+| --- | --- |
+| `DATABASE_URL` | L'adresse de la base. Dans Supabase : bouton **Connect**, onglet **Connection String**, choisir **Transaction pooler**, puis remplacer `[YOUR-PASSWORD]` par le mot de passe de la base |
+| `APP_MOT_DE_PASSE` | Le mot de passe que l'application demandera à l'ouverture. Sans lui, l'application en ligne reste fermée |
+
+1. Sur [vercel.com](https://vercel.com), crée un compte gratuit (forfait Hobby) en te connectant avec GitHub.
+2. **Add New**, puis **Project**, puis choisis le dépôt `gestion-v03` (Vercel demandera la permission de le lire).
+3. Avant de cliquer sur **Deploy**, ouvre **Environment Variables** et ajoute les deux variables ci-dessus.
+4. Clique sur **Deploy**. Après une minute environ, Vercel donne une adresse. À l'ouverture, le navigateur demande un nom d'utilisateur (n'importe lequel) et le mot de passe choisi.
+
+Ensuite, chaque fusion sur `main` met l'application à jour toute seule, et chaque demande de fusion reçoit une adresse d'aperçu.
+
+En local, copie `.env.example` sous le nom `.env.local`, remplis les mêmes valeurs, puis lance `npm run dev`.
 
 ## Exercice : voir un test protéger une règle
 
