@@ -251,3 +251,69 @@ button:disabled {
   color: var(--discret);
   cursor: not-allowed;
 }
+
+.formulaire h2 {
+  margin-top: 32px;
+}
+
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--discret);
+}
+
+label.case {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--texte);
+}
+
+input,
+select,
+textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+}
+
+td input,
+td select {
+  width: 100%;
+}
+
+td input[type="checkbox"] {
+  width: auto;
+}
+
+button.secondaire {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.erreur {
+  padding: 10px 14px;
+  border: 1px solid var(--alerte);
+  border-radius: 6px;
+  color: var(--alerte);
+}
+
+.succes {
+  padding: 10px 14px;
+  border: 1px solid var(--bon);
+  border-radius: 6px;
+  color: var(--bon);
+}

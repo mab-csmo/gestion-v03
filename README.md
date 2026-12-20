@@ -20,6 +20,9 @@ Le document de conception du système Airtable fait foi pour les règles d'affai
 | `src/lib/donnees.ts` et `src/lib/db.ts` | La lecture de la base |
 | `src/lib/file-a-verifier.ts` | La préparation des salaires d'un registre au passage à Conforme |
 | `src/app/a-verifier/` | La file « À vérifier » et ses boutons Vérifiée et Conforme |
+| `src/app/factures/` | L'écran Nouvelle facture, avec ses lignes de dépense |
+| `src/app/registres/` | Les écrans Nouveau registre et saisie des heures d'un registre |
+| `src/lib/erreurs.ts` | La traduction en français des refus de la base (doublon, mauvaise entente) |
 | `src/proxy.ts` | La protection par mot de passe |
 | `src/app/` | Les écrans de l'application (Next.js) |
 | `.github/workflows/verification.yml` | La vérification automatique lancée sur GitHub |
