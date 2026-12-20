@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { dollars, formaterMontant } from "@/lib/argent";
 import { lireFileAVerifier } from "@/lib/donnees";
@@ -92,7 +93,9 @@ async function FileAVerifier() {
             <div className="element-tete">
               <div>
                 <strong>
-                  {numeroRegistre(r.id)} · {r.entente}
+                  <Link href={`/registres/${r.id}`}>
+                    {numeroRegistre(r.id)} · {r.entente}
+                  </Link>
                 </strong>
                 <div className="discret">
                   du {formaterDate(r.dateDebut)} au {formaterDate(r.dateFin)} ·{" "}

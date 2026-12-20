@@ -33,3 +33,23 @@ const formatQuebecois = new Intl.NumberFormat("fr-CA", {
 export function formaterMontant(montant: Cents): string {
   return formatQuebecois.format(montant / 100);
 }
+
+/**
+ * Lit un montant tapé dans un formulaire, à la québécoise ou non :
+ * « 1 149,75 », « 1149.75 » et « 1 149,75 $ » donnent tous 1149.75 (en dollars).
+ * Rend null si le texte n'est pas un montant.
+ */
+export function lireMontant(texte: string | null | undefined): number | null {
+  if (texte === null || texte === undefined) return null;
+  const nettoye = texte.replace(/[\s\u00a0\u202f$]/g, "").replace(",", ".");
+  if (!/^-?\d+(\.\d{1,2})?$/.test(nettoye)) return null;
+  return Number(nettoye);
+}
+
+/** Lit un nombre d'heures tapé dans un formulaire : « 7,5 » ou « 7.5 » donnent 7.5. */
+export function lireHeures(texte: string | null | undefined): number | null {
+  if (texte === null || texte === undefined || texte.trim() === "") return null;
+  const nettoye = texte.replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(nettoye)) return null;
+  return Number(nettoye);
+}

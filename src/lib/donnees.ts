@@ -176,3 +176,86 @@ export async function lireFileAVerifier(): Promise<{ factures: FactureAVerifier[
     registres: registres.filter((r) => r !== null),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Listes pour les formulaires de saisie
+// ---------------------------------------------------------------------------
+
+export interface Choix {
+  id: number;
+  nom: string;
+}
+
+export interface PosteChoix extends Choix {
+  ententeId: number;
+  cadre: string;
+}
+
+export interface OptionsSaisie {
+  ententes: Choix[];
+  fournisseurs: Choix[];
+  postes: PosteChoix[];
+}
+
+export async function lireOptionsSaisie(): Promise<OptionsSaisie> {
+  await connection();
+  const db = sql();
+  const [ententes, fournisseurs, postes] = await Promise.all([
+    db<Choix[]>`select id::int as "id", nom_court as "nom" from ententes where statut <> 'ferme' order by nom_court`,
+    db<Choix[]>`select id::int as "id", nom from organisations where type_organisation = 'fournisseur' order by nom`,
+    db<PosteChoix[]>`
+      select id::int as "id", nom, entente_id::int as "ententeId", cadre
+      from postes_budgetaires
+      where role_salaire is null and cadre not in ('taxes', 'administration')
+      order by entente_id, nom
+    `,
+  ]);
+  return { ententes: [...ententes], fournisseurs: [...fournisseurs], postes: [...postes] };
+}
+
+export interface PresenceASaisir {
+  id: number;
+  nomParticipant: string;
+  entreprise: string;
+  heures: number;
+  aVerifier: boolean;
+  note: string | null;
+}
+
+export interface RegistreASaisir {
+  id: number;
+  entente: string;
+  formateur: string | null;
+  dateDebut: string;
+  dateFin: string;
+  statut: string;
+  pieceAVerifier: boolean;
+  lienPiece: string | null;
+  presences: PresenceASaisir[];
+}
+
+export async function lireRegistreASaisir(id: number): Promise<RegistreASaisir | null> {
+  await connection();
+  const db = sql();
+  const [registre] = await db<Omit<RegistreASaisir, "presences">[]>`
+    select r.id::int as "id", e.nom_court as "entente", o.nom as "formateur",
+           r.date_debut::text as "dateDebut", r.date_fin::text as "dateFin", r.statut,
+           r.piece_a_verifier as "pieceAVerifier", r.lien_piece as "lienPiece"
+    from registres r
+    join ententes e on e.id = r.entente_id
+    left join organisations o on o.id = r.formateur_id
+    where r.id = ${id}
+  `;
+  if (!registre) return null;
+  const presences = await db<PresenceASaisir[]>`
+    select p.id::int as "id", pa.prenom || ' ' || pa.nom as "nomParticipant", o.nom as "entreprise",
+           p.heures::float8 as "heures", p.a_verifier as "aVerifier", p.note
+    from presences p
+    join participants pa on pa.id = p.participant_id
+    join entreprises_participantes ep on ep.id = pa.entreprise_participante_id
+    join organisations o on o.id = ep.organisation_id
+    where p.registre_id = ${id}
+    order by o.nom, pa.nom, pa.prenom
+  `;
+  return { ...registre, presences: [...presences] };
+}
