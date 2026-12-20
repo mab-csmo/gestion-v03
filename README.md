@@ -18,6 +18,8 @@ Le document de conception du système Airtable fait foi pour les règles d'affai
 | `supabase/tests/contraintes.sql` | Les tests qui vérifient que la base refuse les incohérences |
 | `src/lib/tableau-de-bord.ts` | Le calcul du tableau de bord d'une entente, à partir des règles |
 | `src/lib/donnees.ts` et `src/lib/db.ts` | La lecture de la base |
+| `src/lib/file-a-verifier.ts` | La préparation des salaires d'un registre au passage à Conforme |
+| `src/app/a-verifier/` | La file « À vérifier » et ses boutons Vérifiée et Conforme |
 | `src/proxy.ts` | La protection par mot de passe |
 | `src/app/` | Les écrans de l'application (Next.js) |
 | `.github/workflows/verification.yml` | La vérification automatique lancée sur GitHub |

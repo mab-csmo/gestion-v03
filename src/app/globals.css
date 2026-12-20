@@ -201,3 +201,53 @@ tfoot td {
   color: var(--alerte);
   border-color: var(--alerte);
 }
+
+.navigation {
+  display: flex;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
+}
+
+.element {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+}
+
+.element p {
+  margin: 8px 0 0;
+}
+
+.element-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.alertes {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--alerte);
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:disabled {
+  border-color: var(--trait);
+  background: transparent;
+  color: var(--discret);
+  cursor: not-allowed;
+}

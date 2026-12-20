@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr-CA">
-      <body>{children}</body>
+      <body>
+        <nav className="navigation">
+          <Link href="/">Ententes</Link>
+          <Link href="/a-verifier">À vérifier</Link>
+        </nav>
+        {children}
+      </body>
     </html>
   );
 }
